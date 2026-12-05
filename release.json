@@ -1,16 +1,16 @@
 {
   "version": "2.3.2",
-  "size": 2086945938,
-  "sha256": "FB8F9BF4569974A32148E490B367E66996F4E588B55D9E2031BB80084ADBD6D1",
+  "size": 2086946092,
+  "sha256": "9E8D55F2958B5176E40A579BB67FC402D4E17750F96E621209B2C8DDC6748A76",
   "date": "2026-12-05",
-  "url": "https://aka.doubaocdn.com/s/khzWjMQRiX",
+  "url": "https://aka.doubaocdn.com/s/Ko8398sASK",
   "mirror": "",
   "parts": [
-    "https://aka.doubaocdn.com/s/6mx7KfV1ag",
-    "https://aka.doubaocdn.com/s/VDtlb8WhUK",
-    "https://aka.doubaocdn.com/s/3xqQaHQKGN",
-    "https://aka.doubaocdn.com/s/DbeW6gVdGy",
-    "https://aka.doubaocdn.com/s/SKxQnkwgDM"
+    "https://aka.doubaocdn.com/s/VO1475txIW",
+    "https://aka.doubaocdn.com/s/uqVnUCnMjg",
+    "https://aka.doubaocdn.com/s/r4tWUVyqoE",
+    "https://aka.doubaocdn.com/s/nkmqWr5GUc",
+    "https://aka.doubaocdn.com/s/RrUvZoxBKS"
   ],
   "notes": "翻译只走公开接口、失败给原因；AMD 与核显走 CPU；安装包 1.94GB",
   "changelog": [
@@ -21,6 +21,7 @@
         "翻译彻底不再经过作者服务器：只走必应、谷歌、MyMemory 三条公开线路，作者关机也不影响你",
         "翻译全挂时直接告诉你原因：代理拦截 / 校园网限制 / DNS 故障 / 被限流，并给出对应处理办法",
         "AMD 显卡与 Intel 核显统一走 CPU 识别，界面和说明都写清了为什么不开显卡加速",
+        "修好虚拟声卡安装脚本：之前部分电脑装完会弹一段红色报错，虽然不影响使用，但容易吓人",
         "使用说明补上「翻译连不上」排查一节"
       ]
     },
