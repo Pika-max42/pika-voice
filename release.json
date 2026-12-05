@@ -1,16 +1,16 @@
 {
   "version": "2.3.3",
-  "size": 2086911074,
-  "sha256": "749448DEF0642429F2C907A3463482962E09E4753E2C39B1BA6C7E7842C2DCC0",
+  "size": 2087005754,
+  "sha256": "F6856396DCC72AECC9346F1BA7710EA71C8F3CA8EDC36C4CDDBBDCBEA0D7C3A5",
   "date": "2026-12-05",
-  "url": "https://aka.doubaocdn.com/s/r21kY43oxW",
+  "url": "https://aka.doubaocdn.com/s/1bzLcq6m8A",
   "mirror": "",
   "parts": [
-    "https://aka.doubaocdn.com/s/MpmJYyAzHF",
-    "https://aka.doubaocdn.com/s/lPkXEtL5CF",
-    "https://aka.doubaocdn.com/s/mNsBdqnxiM",
-    "https://aka.doubaocdn.com/s/G69lRLbMVG",
-    "https://aka.doubaocdn.com/s/wef2Ve7auE"
+    "https://aka.doubaocdn.com/s/tfYVY5Zia4",
+    "https://aka.doubaocdn.com/s/UUHF7nSVmE",
+    "https://aka.doubaocdn.com/s/CjITso6nwY",
+    "https://aka.doubaocdn.com/s/SY6gvXBqqa",
+    "https://aka.doubaocdn.com/s/QDQUkVyPKq"
   ],
   "notes": "皮肤切换不再冒出登录/续费；新增启动动画；默认皮肤丰田Supra A90",
   "changelog": [
@@ -19,7 +19,7 @@
       "date": "2026-12-05",
       "items": [
         "切皮肤后不会再冒出「手机号登录 / 暂停计时 / 开通续费」——界面上彻底没有收费入口了",
-        "新增启动动画：深色玻璃卡片、橙色光扫、细进度线，不到 2 秒就进主界面",
+        "新增启动动画：深色玻璃卡片 + 橙色呼吸光 + 一次光扫 + 细进度线，约 1 秒后淡出进主界面",
         "默认皮肤改为「丰田Supra A90」，皮肤列表里它排第一个",
         "左上角常驻「永久免费」标识，一眼就知道不用注册不用买",
         "文件校验加强：程序或作者图片被替换会直接提示重装，运行过程中也会复查",
