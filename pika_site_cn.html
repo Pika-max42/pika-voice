@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIKA语音 · 永久免费的游戏实时语音翻译</title>
+<meta name="description" content="PIKA语音：把队友的外语实时变成中文字幕，把你说的话翻译成外语送进麦克风。声线克隆、6 套皮肤、不注册不登录，永久免费。">
+<meta property="og:title" content="PIKA语音 · 永久免费的游戏实时语音翻译">
+<meta property="og:description" content="实时字幕 + 双向语音 + 声线克隆，永久免费，Windows 10/11 一键安装。">
+<meta property="og:image" content="https://aka.doubaocdn.com/s/0ag0V2iD8l">
+<link rel="icon" href="https://aka.doubaocdn.com/s/CXcWi9ZmUe">
+<style>
+:root{
+  --bg:#05070f;
+  --ink:#eef3ff;
+  --muted:#98a5c6;
+  --line:rgba(140,160,255,.14);
+  --cy:#5ff2e4;
+  --vi:#a98bff;
+  --orange:#ff8a3d;
+  --card:rgba(16,22,40,.72);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font:16px/1.8 -apple-system,"Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 620px at 82% -8%,rgba(122,167,255,.20),transparent 62%),
+    radial-gradient(760px 560px at 4% 4%,rgba(169,139,255,.16),transparent 64%),
+    radial-gradient(700px 500px at 60% 100%,rgba(95,242,228,.10),transparent 66%);
+}
+.bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 20%,#000 0,transparent 72%);
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.dl-alt{font-size:12.8px;color:#7f8bab;margin-top:14px}
+.dl-alt a{color:var(--cy);border-bottom:1px dashed rgba(95,242,228,.45);padding-bottom:1px}
+.dl-alt a:hover{color:#fff}
+.dl-manual{margin-top:12px;font-size:12.8px;color:#8b97b8;max-width:620px}
+.dl-manual summary{cursor:pointer;color:#9fb0d6;list-style:none}
+.dl-manual summary::-webkit-details-marker{display:none}
+.dl-manual summary::before{content:"▸ ";color:var(--cy)}
+.dl-manual[open] summary::before{content:"▾ "}
+.dl-manual .parts{margin:10px 0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.dl-manual .parts li{list-style:none}
+.dl-manual .parts a{color:var(--cy);border-bottom:1px dashed rgba(95,242,228,.4)}
+.dl-manual p{margin-top:8px;line-height:1.7}
+.dl-manual code{font-family:ui-monospace,Consolas,monospace;color:#c8d3ee;background:rgba(255,255,255,.05);
+  padding:2px 6px;border-radius:6px;font-size:12px;word-break:break-all}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;
+  padding:14px clamp(18px,4vw,54px);backdrop-filter:blur(18px);
+  background:rgba(6,9,18,.72);border-bottom:1px solid rgba(140,160,255,.10)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+.brand img{width:34px;height:34px;border-radius:10px}
+.nav-links{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:#fff}
+.nav-cta{color:#04121a;background:linear-gradient(112deg,var(--cy),#8cc4ff);
+  padding:8px 18px;border-radius:999px;font-weight:800}
+@media(max-width:820px){.nav-links a:not(.nav-cta){display:none}}
+
+/* ---------- hero ---------- */
+main{width:min(1160px,92vw);margin:0 auto}
+.hero{padding:clamp(46px,7vw,96px) 0 40px;text-align:center}
+.hero-tag{display:inline-block;font-size:12.5px;letter-spacing:1.4px;color:#bff7f1;
+  border:1px solid rgba(95,242,228,.32);background:rgba(95,242,228,.07);
+  padding:7px 16px;border-radius:999px}
+.hero h1{font-size:clamp(32px,5.4vw,62px);line-height:1.16;letter-spacing:-1.6px;
+  margin:22px 0 18px;font-weight:900}
+.grad{background:linear-gradient(112deg,#9cfff4,#8cc4ff 46%,#c4a8ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{max-width:680px;margin:0 auto;color:#b6c1dd;font-size:16.5px}
+.hero-actions{display:flex;justify-content:center;align-items:center;gap:14px;margin:32px 0 12px;flex-wrap:wrap}
+.btn-main{display:inline-flex;align-items:center;gap:14px;padding:14px 26px;border-radius:16px;
+  background:linear-gradient(112deg,#5ff2e4,#7fb2ff 52%,#b79bff);
+  color:#051018;font-weight:800;box-shadow:0 22px 46px -22px rgba(95,242,228,.75);
+  transition:transform .16s,box-shadow .16s}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 26px 52px -20px rgba(95,242,228,.9)}
+.btn-main.big{padding:18px 34px;font-size:17px}
+.btn-ico{font-size:20px}
+.btn-txt{display:flex;flex-direction:column;line-height:1.3;text-align:left}
+.btn-txt small{font-weight:600;font-size:11.5px;color:rgba(4,16,24,.72)}
+.btn-ghost{padding:13px 22px;border-radius:14px;border:1px solid var(--line);
+  color:#cbd5f0;font-size:14.5px;background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:rgba(95,242,228,.4);color:#fff}
+.hero-stats{display:flex;justify-content:center;gap:clamp(18px,5vw,64px);margin:34px 0 40px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column;align-items:center}
+.hero-stats b{font-size:22px;font-weight:900}
+.hero-stats span{font-size:12.5px;color:var(--muted)}
+.hero-shot{margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 40px 90px -50px rgba(0,0,0,.9);position:relative}
+.hero-shot img{width:100%}
+.hero-shot figcaption{font-size:12.5px;color:var(--muted);padding:10px 0;text-align:center;
+  border-top:1px solid rgba(140,160,255,.08)}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(48px,6vw,86px) 0;border-top:1px solid rgba(140,160,255,.08)}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head h2{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.8px;font-weight:900}
+.sec-head p{color:var(--muted);font-size:15px;margin-top:10px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(160deg,rgba(20,27,48,.86),rgba(9,12,24,.9));
+  border:1px solid var(--line);border-radius:20px;padding:26px 24px;position:relative;overflow:hidden;
+  transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:rgba(95,242,228,.34)}
+.card .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:900;
+  background:linear-gradient(140deg,rgba(95,242,228,.18),rgba(169,139,255,.22));
+  border:1px solid rgba(150,165,255,.26);margin-bottom:14px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:13.8px;color:#a9b5d4;line-height:1.75}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+
+/* skins */
+.skin-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.skin{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0a0f1e}
+.skin img{width:100%}
+.skin figcaption{display:flex;justify-content:space-between;align-items:center;
+  padding:12px 16px;font-size:13px;color:var(--muted);border-top:1px solid rgba(140,160,255,.08)}
+.skin figcaption b{color:#fff;font-size:13.5px}
+.skin-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;justify-content:center}
+.skin-tags span{font-size:12.5px;color:#c6d0ec;border:1px solid var(--line);
+  background:rgba(255,255,255,.035);padding:7px 14px;border-radius:999px}
+.skin-tags .tag-new{border-color:rgba(255,138,61,.5);color:#ffc79f;background:rgba(255,138,61,.10)}
+@media(max-width:760px){.skin-grid{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:24px 22px;position:relative}
+.steps li::before{content:"0" counter(s);position:absolute;top:18px;right:20px;
+  font-size:26px;font-weight:900;color:rgba(140,160,255,.18)}
+.steps b{display:block;font-size:16px;margin-bottom:8px}
+.steps span{font-size:13.6px;color:#a9b5d4}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.note{margin-top:18px;font-size:13px;color:#e8c69b;background:rgba(255,196,120,.07);
+  border:1px solid rgba(255,196,120,.22);border-radius:14px;padding:14px 18px}
+
+/* changelog */
+.log{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.log-item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.log-item:first-child{border-color:rgba(95,242,228,.28);
+  box-shadow:0 0 0 1px rgba(95,242,228,.06),0 18px 40px -30px rgba(95,242,228,.5)}
+.log-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.log-head b{font-size:17px;letter-spacing:-.3px}
+.log-head span{font-size:11px;padding:3px 9px;border-radius:999px;color:#0a0f1c;
+  background:linear-gradient(120deg,var(--cy),var(--purple));font-weight:800}
+.log-item ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.log-item li{font-size:13.8px;color:#a9b5d4;padding-left:16px;position:relative}
+.log-item li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;
+  border-radius:50%;background:rgba(95,242,228,.65)}
+
+/* spec */
+.spec-wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
+table.spec{width:100%;border-collapse:collapse;font-size:13.8px;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table.spec th,table.spec td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(140,160,255,.09)}
+table.spec th{font-size:12.5px;color:#93a2c8;font-weight:700;background:rgba(255,255,255,.03)}
+table.spec td:first-child{color:#93a2c8;white-space:nowrap}
+.spec-side{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.spec-side h3{font-size:15px;margin-bottom:6px;color:#fff}
+.spec-side p{font-size:13.6px;color:#a9b5d4;margin-bottom:16px}
+.spec-side p:last-child{margin-bottom:0}
+.spec-side b{color:var(--cy)}
+@media(max-width:860px){.spec-wrap{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:0 18px;transition:border-color .16s}
+.faq details[open]{border-color:rgba(95,242,228,.3)}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:15px;list-style:none;
+  display:flex;justify-content:space-between;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--cy);font-weight:800}
+.faq details[open] summary::after{content:"－"}
+.faq p{font-size:13.8px;color:#a9b5d4;padding:0 0 16px}
+
+/* donate */
+.donate{padding-top:40px}
+.donate-card{display:grid;grid-template-columns:1.5fr auto;gap:28px;align-items:center;
+  background:linear-gradient(140deg,rgba(255,138,61,.10),rgba(169,139,255,.10));
+  border:1px solid rgba(255,168,120,.24);border-radius:24px;padding:34px clamp(22px,4vw,44px)}
+.donate-card h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.6px}
+.donate-card p{color:#c8b7b0;font-size:14px;margin-top:8px}
+.donate-list{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.donate-list li{font-size:13.5px;color:#d8c6bd;padding-left:16px;position:relative}
+.donate-list li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;
+  border-radius:50%;background:var(--orange)}
+.donate-card figure{text-align:center}
+.donate-card img{width:180px;border-radius:14px;background:#fff;padding:6px}
+.donate-card figcaption{font-size:12px;color:#c8b7b0;margin-top:8px}
+@media(max-width:760px){.donate-card{grid-template-columns:1fr;text-align:center}
+  .donate-card figure img{margin:0 auto}}
+
+/* final */
+.final-cta{text-align:center}
+.final-cta h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.8px}
+.final-cta p{color:var(--muted);margin-top:10px}
+.final-cta .btn-main{margin-top:26px}
+.checksum{font-size:11.5px;color:#6d789a;margin-top:20px;word-break:break-all}
+.checksum code{font-family:ui-monospace,Consolas,monospace;color:#8e9ab8}
+
+footer{border-top:1px solid rgba(140,160,255,.10);margin-top:20px;padding:34px 0 46px;
+  font-size:12.5px;color:#6f7a99}
+.foot-inner{width:min(1160px,92vw);margin:0 auto;display:flex;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;align-items:center}
+.foot-brand{display:flex;align-items:center;gap:10px;color:#c6d0ec}
+.foot-brand img{width:32px;height:32px;border-radius:9px}
+.foot-brand span{display:block;font-size:11.5px;color:#6f7a99}
+
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <img src="https://aka.doubaocdn.com/s/b4a9rYyxJK" alt="PIKA语音">
+    <span>PIKA语音</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#features">功能</a>
+    <a href="#skins">皮肤</a>
+    <a href="#log">更新</a>
+    <a href="#spec">配置要求</a>
+    <a href="#faq">常见问题</a>
+    <a class="nav-cta" href="#download">免费下载</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-tag">永久免费 · 不注册 · 不登录 · 不限时长</div>
+    <h1>开黑时，<span class="grad">队友说的每句话</span><br>都变成中文字幕</h1>
+    <p class="hero-sub">
+      PIKA语音把游戏里的外语语音实时转成中文字幕，也能把你说的话翻译成外语送进麦克风。
+      本地识别、三线竞速翻译、声线克隆，全部装在一台普通电脑里。
+    </p>
+
+    <div class="hero-actions" id="download">
+      <a class="btn-main" id="dl-btn" href="#" rel="noopener">
+        <span class="btn-ico">↓</span>
+        <span class="btn-txt">
+          <b>免费下载 · Windows</b>
+          <small id="dl-meta">正在读取版本信息…</small>
+        </span>
+      </a>
+      <a class="btn-ghost" href="#install">怎么安装</a>
+    </div>
+    <p class="dl-alt">
+      点一下下载一个 <b>2 KB 的压缩包</b>，解压后双击里面的「一键下载并安装.bat」：自动下 5 个分卷、合并、校验 SHA-256、再拉起安装，断了重跑会接着下。
+    </p>
+    <details class="dl-manual">
+      <summary>想自己手动下分卷？展开</summary>
+      <ol id="dl-parts" class="parts">
+        <li>正在读取分卷地址…</li>
+      </ol>
+      <p>五个文件全部下完，放在同一个文件夹，Win+R 运行 <code>cmd</code>，进到该目录执行：</p>
+      <p><code>copy /b part01.bin+part02.bin+part03.bin+part04.bin+part05.bin PIKA_Setup.exe</code></p>
+      <p>合并后大小应为 1.94 GB，SHA-256 见页面底部。</p>
+    </details>
+
+    <div class="hero-stats">
+      <div><b>0 元</b><span>全部功能免费</span></div>
+      <div><b>10 种</b><span>常用语言互译</span></div>
+      <div><b>6 套</b><span>内置皮肤</span></div>
+      <div><b>10 秒</b><span>克隆你的声线</span></div>
+    </div>
+
+    <figure class="hero-shot">
+      <img src="https://aka.doubaocdn.com/s/0ag0V2iD8l" alt="PIKA语音主界面 · 丰田Supra A90 皮肤">
+      <figcaption>新皮肤「丰田Supra A90」· 背景透明度、位置都能自己调</figcaption>
+    </figure>
+  </section>
+
+  <section id="features" class="sec">
+    <div class="sec-head">
+      <h2>一块屏幕里解决的事</h2>
+      <p>不用切窗口、不用复制粘贴，游戏开着就能用。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico">字</div>
+        <h3>系统声音实时字幕</h3>
+        <p>抓取电脑正在播放的声音，识别成中文浮在屏幕上。游戏、电影、会议、语音软件都吃。</p>
+      </article>
+      <article class="card">
+        <div class="ico">麦</div>
+        <h3>双向语音，队友听得懂</h3>
+        <p>按 F8 说中文，输出到你指定的虚拟麦克风，队友耳机里听到的是外语，延迟按句走。</p>
+      </article>
+      <article class="card">
+        <div class="ico">声</div>
+        <h3>10 秒克隆你的声线</h3>
+        <p>照着念一段话，译文用你自己的音色说出来，不再是机器味。声线只存本机。</p>
+      </article>
+      <article class="card">
+        <div class="ico">快</div>
+        <h3>三线竞速翻译</h3>
+        <p>多条翻译线路同时跑，谁先返回用谁，命中缓存直接出结果，冷启动也压到 1 秒内。</p>
+      </article>
+      <article class="card">
+        <div class="ico">省</div>
+        <h3>N 卡加速，没 N 卡也能跑</h3>
+        <p>有 NVIDIA 显卡走 CUDA，AMD / Intel 核显自动切 CPU 模式，功能一个不少。</p>
+      </article>
+      <article class="card">
+        <div class="ico">免</div>
+        <h3>真·永久免费</h3>
+        <p>没有账号、没有会员、没有试用期、没有功能锁。喜欢就微信打赏一杯奶茶，不喜欢也照用。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skins" class="sec">
+    <div class="sec-head">
+      <h2>六套皮肤，还能换成自己的图</h2>
+      <p>导入任意图片会自动配一套同色系界面；背景透明度、位置、皮肤名字都能改。</p>
+    </div>
+    <div class="skin-grid">
+      <figure class="skin big">
+        <img src="https://aka.doubaocdn.com/s/0ag0V2iD8l" alt="丰田Supra A90 皮肤">
+        <figcaption><b>丰田Supra A90</b><span>夜色湿地面 · 橙色尾灯</span></figcaption>
+      </figure>
+      <figure class="skin">
+        <img src="https://aka.doubaocdn.com/s/PhCUqAPw9U" alt="坏女人玛琪玛 皮肤">
+        <figcaption><b>坏女人玛琪玛</b><span>暗红旧照片 · 低光界面</span></figcaption>
+      </figure>
+    </div>
+    <div class="skin-tags">
+      <span class="tag-new">丰田Supra A90</span><span>线条小狗花海</span><span>边缘行者</span>
+      <span>坏女人玛琪玛</span><span>电锯人蕾赛</span><span>死鬼专属（动态）</span>
+      <span class="tag-new">＋ 你自己的图</span>
+    </div>
+  </section>
+
+  <section id="install" class="sec">
+    <div class="sec-head">
+      <h2>四步装好</h2>
+      <p>安装包自带识别模型、音色和虚拟声卡，装完不用再下别的东西。</p>
+    </div>
+    <ol class="steps">
+      <li><b>下载并解压</b><span>点上面的免费下载，得到一个 2 KB 的压缩包，解压后双击「一键下载并安装.bat」，它会自己把 5 个分卷拼成安装包。</span></li>
+      <li><b>双击安装包</b><span>一路下一步，建议装在 D 盘。文件、模型、音色、虚拟声卡都在这一个包里，不用再下别的。</span></li>
+      <li><b>装虚拟声卡（关键一步）</b><span>安装最后一页默认勾着「安装 VB-Cable 虚拟声卡驱动」，点完成后会弹两次确认：<br>① Windows 问是否允许，点「是」；<br>② VB-Cable 自己的窗口，点 <b>Install Driver</b>，选 <b>x64</b>，再点 <b>Install</b>。装完建议重启一次。<br>这一步跳过了，游戏里就找不到 <b>CABLE Output</b>，队友听不到你的译文。</span></li>
+      <li><b>打开就能用</b><span>第一次等 10–40 秒加载引擎，按 F8 开始同传。</span></li>
+    </ol>
+    <div class="note">
+      安装包没有数字签名，个别杀软会误报。选择「仍要运行」或加入白名单即可；软件不会上传你的声音。
+    </div>
+  </section>
+
+  <section id="log" class="sec">
+    <div class="sec-head">
+      <h2>更新日志</h2>
+      <p>页面上的版本、体积、下载地址都跟着软件发布自动变。</p>
+    </div>
+    <div class="log" id="changelog">
+      <article class="log-item">
+        <div class="log-head"><b>v2.3.3</b><span>最新</span></div>
+        <ul>
+          <li>切皮肤后不会再冒出「登录 / 暂停计时 / 开通续费」，界面上彻底没有收费入口</li>
+          <li>新增启动动画，不到 2 秒进主界面</li>
+          <li>默认皮肤改为「丰田Supra A90」，皮肤列表它排第一</li>
+          <li>左上角常驻「永久免费」标识</li>
+          <li>文件校验加强：程序被替换会直接提示重装</li>
+        </ul>
+      </article>
+      <article class="log-item">
+        <div class="log-head"><b>v2.3.2</b></div>
+        <ul>
+          <li>翻译不再经过作者服务器，三条公开线路自动竞速</li>
+          <li>翻译连不上时直接说明原因和处理办法</li>
+          <li>修好虚拟声卡安装脚本的报错</li>
+        </ul>
+      </article>
+      <article class="log-item">
+        <div class="log-head"><b>v2.3.0</b></div>
+        <ul>
+          <li>取消账号与收费，全部功能永久免费</li>
+          <li>本地识别 + 三线竞速翻译 + 声线克隆</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="spec" class="sec">
+    <div class="sec-head">
+      <h2>配置要求</h2>
+      <p>不挑品牌、不挑显卡。差别只在识别速度，不在功能。</p>
+    </div>
+    <div class="spec-wrap">
+      <table class="spec">
+        <thead><tr><th>项目</th><th>最低（能用）</th><th>推荐（流畅）</th></tr></thead>
+        <tbody>
+          <tr><td>系统</td><td>Windows 10 64 位</td><td>Windows 11 64 位</td></tr>
+          <tr><td>CPU</td><td>4 核 · i3-8100 / Ryzen 3 2200G</td><td>6 核以上 · i5-10400 / Ryzen 5 3600</td></tr>
+          <tr><td>内存</td><td>8 GB</td><td>16 GB</td></tr>
+          <tr><td>显卡</td><td>无独显也能用（CPU 模式）</td><td>NVIDIA GTX 1060 6GB 以上（CUDA）</td></tr>
+          <tr><td>硬盘</td><td>约 2.5 GB 可用</td><td>SSD，留 4 GB 以上</td></tr>
+          <tr><td>网络</td><td>能上网（翻译走网络）</td><td>10 Mbps 以上</td></tr>
+        </tbody>
+      </table>
+      <aside class="spec-side">
+        <h3>AMD 显卡能用吗？</h3>
+        <p>能用。AMD 的 RX 系列和核显、Intel 核显都会自动识别成 <b>CPU 模式</b>，字幕、翻译、声线克隆全部可用，只是识别速度比 N 卡慢一些。</p>
+        <h3>什么配置不建议装？</h3>
+        <p>双核老 CPU、4GB 内存、机械硬盘的机器，字幕可能延迟 2–4 秒，体验会打折。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="faq" class="sec">
+    <div class="sec-head">
+      <h2>常见问题</h2>
+      <p>装之前先看这几条，能省不少时间。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>点下载下来怎么是个压缩包？</summary>
+        <p>安装包 1.94 GB，单文件直传容易断，所以拆成 5 个分卷。压缩包里只有一个 2 KB 的「一键下载并安装.bat」：双击它会自动下 5 卷、合并、校验 SHA-256，再帮你打开安装程序。中途断了重新双击，已下好的会跳过。<br>黑窗口是正常现象，别关；下载大约 2~9 分钟，取决于网速。出现「Windows 已保护你的电脑」点「更多信息 → 仍要运行」（安装包没买代码签名证书，不是病毒）。</p>
+      </details>
+      <details open>
+        <summary>真的永久免费？会不会以后收费？</summary>
+        <p>真的。没有账号系统、没有服务器计费，安装包里就是完整功能。作者靠自愿打赏维护，不打赏也照用。</p>
+      </details>
+      <details>
+        <summary>队友听不到我的译文？</summary>
+        <p>九成是游戏里的麦克风没选 <b>CABLE Output</b>。装完在游戏语音设置里选一次就行，软件不会替你改游戏设置。</p>
+      </details>
+      <details>
+        <summary>会不会封号？</summary>
+        <p>软件只读系统声音、只往虚拟麦克风写音频，不读游戏内存、不改游戏文件、不注入进程。</p>
+      </details>
+      <details>
+        <summary>需要一直联网吗？</summary>
+        <p>识别和声线克隆都在本机，翻译要联网。断网时字幕会停，恢复网络自动继续。</p>
+      </details>
+      <details>
+        <summary>字幕出不来，提示「翻译连不上」？</summary>
+        <p>翻译只走公开接口（必应、谷歌、MyMemory），不经过作者服务器，所以这条提示和你的网络有关：① 开了代理 / VPN / 加速器把翻译域名拦了，先关掉再试；② 公司网、校园网、酒店网限制访问境外接口，换手机热点；③ DNS 有问题，改成 223.5.5.5。网络恢复后字幕会自动回来，不用重装。</p>
+      </details>
+      <details>
+        <summary>AMD 显卡能开显卡加速吗？</summary>
+        <p>默认不开：AMD 独显只有 RX 6000/7000 能走 ROCm，还得额外装 2 GB 以上运行时、自己编 CTranslate2，核显和老卡完全不支持。所以软件对 AMD 统一用 CPU 识别，功能一个不少，只是比 N 卡慢一点。</p>
+      </details>
+      <details>
+        <summary>怎么卸载？</summary>
+        <p>设置 → 应用 → PIKA语音 → 卸载。虚拟声卡 VB-Cable 可以在它的安装目录里单独卸载。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec donate">
+    <div class="donate-card">
+      <div>
+        <h2>觉得好用，请作者喝杯奶茶</h2>
+        <p>软件永久免费，不打赏也不会少任何功能。微信扫一扫，金额随意。</p>
+        <ul class="donate-list">
+          <li>没有广告、没有弹窗催付</li>
+          <li>打赏只用于维护翻译线路和模型</li>
+          <li>有问题加微信 <b>ebodelin</b></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://aka.doubaocdn.com/s/7rIFLROFsW" alt="微信赞赏码">
+        <figcaption>微信扫一扫</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec final-cta">
+    <h2>现在就装上，下一局就能用</h2>
+    <p id="dl-meta-2">永久免费 · Windows 10/11 · 一键安装</p>
+    <a class="btn-main big" id="dl-btn-2" href="#">
+      <span class="btn-ico">↓</span>
+      <span class="btn-txt"><b>免费下载 PIKA语音</b><small>安装包包含全部模型与音色</small></span>
+    </a>
+    <p class="checksum">SHA-256：<code id="dl-sha">读取中…</code></p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img src="https://aka.doubaocdn.com/s/b4a9rYyxJK" alt="">
+      <div><b>PIKA语音</b><span>作者 PIKA · 微信 ebodelin · <em id="foot-ver">v2.3.2</em></span></div>
+    </div>
+    <p>字幕、翻译、声线默认都在本机处理，不上传你的声音内容。<br>本页是唯一下载入口，请勿从其他站点下载。</p>
+  </div>
+</footer>
+
+<script>
+window.__RELEASE__ = {"version": "2.3.3", "size": 2087005754, "sha256": "F6856396DCC72AECC9346F1BA7710EA71C8F3CA8EDC36C4CDDBBDCBEA0D7C3A5", "date": "2026-12-05", "url": "https://aka.doubaocdn.com/s/1bzLcq6m8A", "mirror": "", "parts": ["https://aka.doubaocdn.com/s/tfYVY5Zia4", "https://aka.doubaocdn.com/s/UUHF7nSVmE", "https://aka.doubaocdn.com/s/CjITso6nwY", "https://aka.doubaocdn.com/s/SY6gvXBqqa", "https://aka.doubaocdn.com/s/QDQUkVyPKq"], "notes": "皮肤切换不再冒出登录/续费；新增启动动画；默认皮肤丰田Supra A90", "changelog": [{"version": "2.3.3", "date": "2026-12-05", "items": ["切皮肤后不会再冒出「手机号登录 / 暂停计时 / 开通续费」——界面上彻底没有收费入口了", "新增启动动画：深色玻璃卡片 + 橙色呼吸光 + 一次光扫 + 细进度线，约 1 秒后淡出进主界面", "默认皮肤改为「丰田Supra A90」，皮肤列表里它排第一个", "左上角常驻「永久免费」标识，一眼就知道不用注册不用买", "文件校验加强：程序或作者图片被替换会直接提示重装，运行过程中也会复查", "修浅色皮肤（线条小狗花海）下「打赏」按钮几乎看不清的问题", "使用说明里的官网地址换成新站"]}, {"version": "2.3.2", "date": "2026-12-05", "items": ["翻译彻底不再经过作者服务器：只走必应、谷歌、MyMemory 三条公开线路，作者关机也不影响你", "翻译全挂时直接告诉你原因：代理拦截 / 校园网限制 / DNS 故障 / 被限流，并给出对应处理办法", "AMD 显卡与 Intel 核显统一走 CPU 识别，界面和说明都写清了为什么不开显卡加速", "修好虚拟声卡安装脚本：之前部分电脑装完会弹一段红色报错，虽然不影响使用，但容易吓人", "使用说明补上「翻译连不上」排查一节"]}, {"version": "2.3.1", "date": "2026-12-05", "items": ["安装包从 3.4GB 瘦到 1.94GB，下载和安装都快了一半", "识别模型改 int8 量化，实测文字与原来一致", "检测不到 NVIDIA 显卡时自动跳过 1.4GB 加速库（AMD / 核显装完约 1.8GB）", "新增皮肤「丰田Supra A90」", "修好背景不透明度滑块，50% 以下也能看出变化", "新增拖动背景图位置、背景归位", "新增给自制皮肤改名", "去掉昵称输入与账号相关输入"]}, {"version": "2.3.0", "date": "2026-12-04", "items": ["取消账号与收费：不用注册、不用登录，装完全部功能", "新增打赏入口，完全自愿，不影响任何功能", "声线只保存在本机，不再上传"]}]};
+// 版本信息集中在 release.json：每次发版只改这一个文件，页面自动跟着变。
+(function () {
+  var FALLBACK = {
+    version: "2.3.1",
+    size: 0,
+    sha256: "",
+    date: "",
+    url: "",
+    notes: "",
+    changelog: []
+  };
+
+  function human(bytes) {
+    if (!bytes) return "";
+    var gb = bytes / (1024 * 1024 * 1024);
+    if (gb >= 1) return gb.toFixed(2) + " GB";
+    return Math.round(bytes / (1024 * 1024)) + " MB";
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderLog(list) {
+    var box = document.getElementById("changelog");
+    if (!box || !list || !list.length) return;
+    box.innerHTML = list.map(function (v, i) {
+      var items = (v.items || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+      var badge = i === 0 ? "<span>最新</span>" : (v.date ? "<span>" + esc(v.date) + "</span>" : "");
+      return '<article class="log-item"><div class="log-head"><b>v' + esc(v.version) + "</b>" + badge +
+        "</div><ul>" + items + "</ul></article>";
+    }).join("");
+  }
+
+  function apply(release) {
+    var r = Object.assign({}, FALLBACK, release || {});
+    var meta = "v" + r.version;
+    if (r.size) meta += " · " + human(r.size);
+    if (r.date) meta += " · " + r.date;
+    var m1 = document.getElementById("dl-meta");
+    var m2 = document.getElementById("dl-meta-2");
+    if (m1) m1.textContent = meta;
+    if (m2) m2.textContent = "v" + r.version + " · Windows 10/11 · 一键安装";
+    var sha = document.getElementById("dl-sha");
+    if (sha) sha.textContent = r.sha256 || "见安装包同目录的 SHA256.txt";
+    var ver = document.getElementById("foot-ver");
+    if (ver) ver.textContent = "v" + r.version;
+    [document.getElementById("dl-btn"), document.getElementById("dl-btn-2")].forEach(function (a) {
+      if (!a) return;
+      if (r.url) {
+        a.href = r.url;
+        a.setAttribute("download", "");
+      } else {
+        a.href = "#download";
+        a.title = "下载地址还没配置，请稍后再试";
+      }
+    });
+    var mir = document.getElementById("dl-mirror");
+    if (mir && r.mirror) mir.href = r.mirror;
+    var box = document.getElementById("dl-parts");
+    if (box && r.parts && r.parts.length) {
+      box.innerHTML = r.parts.map(function (u, i) {
+        var n = "part0" + (i + 1) + ".bin";
+        return '<li><a href="' + esc(u) + '" rel="noopener">' + n + "</a></li>";
+      }).join("");
+    }
+    renderLog(r.changelog);
+  }
+
+  apply(window.__RELEASE__);
+})();
+
+</script>
+</body>
+</html>
