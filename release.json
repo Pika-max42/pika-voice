@@ -1,0 +1,51 @@
+{
+  "version": "2.3.2",
+  "size": 2086945938,
+  "sha256": "FB8F9BF4569974A32148E490B367E66996F4E588B55D9E2031BB80084ADBD6D1",
+  "date": "2026-12-05",
+  "url": "https://aka.doubaocdn.com/s/MNwUnr4HzK",
+  "mirror": "",
+  "parts": [
+    "https://aka.doubaocdn.com/s/6mx7KfV1ag",
+    "https://aka.doubaocdn.com/s/VDtlb8WhUK",
+    "https://aka.doubaocdn.com/s/3xqQaHQKGN",
+    "https://aka.doubaocdn.com/s/DbeW6gVdGy",
+    "https://aka.doubaocdn.com/s/SKxQnkwgDM"
+  ],
+  "notes": "翻译只走公开接口、失败给原因；AMD 与核显走 CPU；安装包 1.94GB",
+  "changelog": [
+    {
+      "version": "2.3.2",
+      "date": "2026-12-05",
+      "items": [
+        "翻译彻底不再经过作者服务器：只走必应、谷歌、MyMemory 三条公开线路，作者关机也不影响你",
+        "翻译全挂时直接告诉你原因：代理拦截 / 校园网限制 / DNS 故障 / 被限流，并给出对应处理办法",
+        "AMD 显卡与 Intel 核显统一走 CPU 识别，界面和说明都写清了为什么不开显卡加速",
+        "使用说明补上「翻译连不上」排查一节"
+      ]
+    },
+    {
+      "version": "2.3.1",
+      "date": "2026-12-05",
+      "items": [
+        "安装包从 3.4GB 瘦到 1.94GB，下载和安装都快了一半",
+        "识别模型改 int8 量化，实测文字与原来一致",
+        "检测不到 NVIDIA 显卡时自动跳过 1.4GB 加速库（AMD / 核显装完约 1.8GB）",
+        "新增皮肤「丰田Supra A90」",
+        "修好背景不透明度滑块，50% 以下也能看出变化",
+        "新增拖动背景图位置、背景归位",
+        "新增给自制皮肤改名",
+        "去掉昵称输入与账号相关输入"
+      ]
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-12-04",
+      "items": [
+        "取消账号与收费：不用注册、不用登录，装完全部功能",
+        "新增打赏入口，完全自愿，不影响任何功能",
+        "声线只保存在本机，不再上传"
+      ]
+    }
+  ]
+}
