@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIKA语音 · 永久免费的游戏实时语音翻译</title>
+<meta name="description" content="PIKA语音：把队友的外语实时变成中文字幕，把你说的话翻译成外语送进麦克风。声线克隆、6 套皮肤、不注册不登录，永久免费。">
+<meta property="og:title" content="PIKA语音 · 永久免费的游戏实时语音翻译">
+<meta property="og:description" content="实时字幕 + 双向语音 + 声线克隆，永久免费，Windows 10/11 一键安装。">
+<meta property="og:image" content="assets/shot-supra.png">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <img src="assets/logo.png" alt="PIKA语音">
+    <span>PIKA语音</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#features">功能</a>
+    <a href="#skins">皮肤</a>
+    <a href="#log">更新</a>
+    <a href="#spec">配置要求</a>
+    <a href="#faq">常见问题</a>
+    <a class="nav-cta" href="#download">免费下载</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-tag">永久免费 · 不注册 · 不登录 · 不限时长</div>
+    <h1>开黑时，<span class="grad">队友说的每句话</span><br>都变成中文字幕</h1>
+    <p class="hero-sub">
+      PIKA语音把游戏里的外语语音实时转成中文字幕，也能把你说的话翻译成外语送进麦克风。
+      本地识别、三线竞速翻译、声线克隆，全部装在一台普通电脑里。
+    </p>
+
+    <div class="hero-actions" id="download">
+      <a class="btn-main" id="dl-btn" href="#" rel="noopener">
+        <span class="btn-ico">↓</span>
+        <span class="btn-txt">
+          <b>免费下载 · Windows</b>
+          <small id="dl-meta">正在读取版本信息…</small>
+        </span>
+      </a>
+      <a class="btn-ghost" href="#install">怎么安装</a>
+    </div>
+    <p class="dl-alt">
+      点一下得到「一键下载并安装.bat」（2 KB），双击运行：自动下 5 个分卷、合并、校验 SHA-256、再拉起安装，断了重跑会接着下。
+    </p>
+    <details class="dl-manual">
+      <summary>想自己手动下分卷？展开</summary>
+      <ol id="dl-parts" class="parts">
+        <li>正在读取分卷地址…</li>
+      </ol>
+      <p>五个文件全部下完，放在同一个文件夹，Win+R 运行 <code>cmd</code>，进到该目录执行：</p>
+      <p><code>copy /b part01.bin+part02.bin+part03.bin+part04.bin+part05.bin PIKA_Setup.exe</code></p>
+      <p>合并后大小应为 1.94 GB，SHA-256 见页面底部。</p>
+    </details>
+
+    <div class="hero-stats">
+      <div><b>0 元</b><span>全部功能免费</span></div>
+      <div><b>10 种</b><span>常用语言互译</span></div>
+      <div><b>6 套</b><span>内置皮肤</span></div>
+      <div><b>10 秒</b><span>克隆你的声线</span></div>
+    </div>
+
+    <figure class="hero-shot">
+      <img src="assets/shot-supra.png" alt="PIKA语音主界面 · 丰田Supra A90 皮肤">
+      <figcaption>新皮肤「丰田Supra A90」· 背景透明度、位置都能自己调</figcaption>
+    </figure>
+  </section>
+
+  <section id="features" class="sec">
+    <div class="sec-head">
+      <h2>一块屏幕里解决的事</h2>
+      <p>不用切窗口、不用复制粘贴，游戏开着就能用。</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico">字</div>
+        <h3>系统声音实时字幕</h3>
+        <p>抓取电脑正在播放的声音，识别成中文浮在屏幕上。游戏、电影、会议、语音软件都吃。</p>
+      </article>
+      <article class="card">
+        <div class="ico">麦</div>
+        <h3>双向语音，队友听得懂</h3>
+        <p>按 F8 说中文，输出到你指定的虚拟麦克风，队友耳机里听到的是外语，延迟按句走。</p>
+      </article>
+      <article class="card">
+        <div class="ico">声</div>
+        <h3>10 秒克隆你的声线</h3>
+        <p>照着念一段话，译文用你自己的音色说出来，不再是机器味。声线只存本机。</p>
+      </article>
+      <article class="card">
+        <div class="ico">快</div>
+        <h3>三线竞速翻译</h3>
+        <p>多条翻译线路同时跑，谁先返回用谁，命中缓存直接出结果，冷启动也压到 1 秒内。</p>
+      </article>
+      <article class="card">
+        <div class="ico">省</div>
+        <h3>N 卡加速，没 N 卡也能跑</h3>
+        <p>有 NVIDIA 显卡走 CUDA，AMD / Intel 核显自动切 CPU 模式，功能一个不少。</p>
+      </article>
+      <article class="card">
+        <div class="ico">免</div>
+        <h3>真·永久免费</h3>
+        <p>没有账号、没有会员、没有试用期、没有功能锁。喜欢就微信打赏一杯奶茶，不喜欢也照用。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skins" class="sec">
+    <div class="sec-head">
+      <h2>六套皮肤，还能换成自己的图</h2>
+      <p>导入任意图片会自动配一套同色系界面；背景透明度、位置、皮肤名字都能改。</p>
+    </div>
+    <div class="skin-grid">
+      <figure class="skin big">
+        <img src="assets/shot-supra.png" alt="丰田Supra A90 皮肤">
+        <figcaption><b>丰田Supra A90</b><span>夜色湿地面 · 橙色尾灯</span></figcaption>
+      </figure>
+      <figure class="skin">
+        <img src="assets/shot-makima.png" alt="坏女人玛琪玛 皮肤">
+        <figcaption><b>坏女人玛琪玛</b><span>暗红旧照片 · 低光界面</span></figcaption>
+      </figure>
+    </div>
+    <div class="skin-tags">
+      <span>线条小狗花海</span><span>边缘行者</span><span>坏女人玛琪玛</span>
+      <span>电锯人蕾赛</span><span>死鬼专属（动态）</span><span>丰田Supra A90</span>
+      <span class="tag-new">＋ 你自己的图</span>
+    </div>
+  </section>
+
+  <section id="install" class="sec">
+    <div class="sec-head">
+      <h2>三步装好</h2>
+      <p>安装包自带识别模型、音色和虚拟声卡，装完不用再下别的东西。</p>
+    </div>
+    <ol class="steps">
+      <li><b>下载安装包</b><span>点上面的免费下载，得到 PIKA_Setup.exe。</span></li>
+      <li><b>双击安装</b><span>一路下一步，建议装在 D 盘；会顺带装 VB-Cable 虚拟声卡。</span></li>
+      <li><b>打开就能用</b><span>第一次等 10–40 秒加载引擎，按 F8 开始同传。</span></li>
+    </ol>
+    <div class="note">
+      安装包没有数字签名，个别杀软会误报。选择「仍要运行」或加入白名单即可；软件不会上传你的声音。
+    </div>
+  </section>
+
+  <section id="log" class="sec">
+    <div class="sec-head">
+      <h2>更新日志</h2>
+      <p>页面上的版本、体积、下载地址都跟着软件发布自动变。</p>
+    </div>
+    <div class="log" id="changelog">
+      <article class="log-item">
+        <div class="log-head"><b>v2.3.2</b><span>最新</span></div>
+        <ul>
+          <li>安装包瘦身约一半，下载与安装都快了</li>
+          <li>新增皮肤「丰田Supra A90」</li>
+          <li>皮肤背景透明度可调、可拖动位置、可自定义名字</li>
+          <li>去掉昵称与账号，打开就能用</li>
+          <li>AMD 显卡 / Intel 核显自动走 CPU 模式，功能不减</li>
+        </ul>
+      </article>
+      <article class="log-item">
+        <div class="log-head"><b>v2.3.0</b></div>
+        <ul>
+          <li>取消账号与收费，全部功能永久免费</li>
+          <li>本地识别 + 三线竞速翻译 + 声线克隆</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="spec" class="sec">
+    <div class="sec-head">
+      <h2>配置要求</h2>
+      <p>不挑品牌、不挑显卡。差别只在识别速度，不在功能。</p>
+    </div>
+    <div class="spec-wrap">
+      <table class="spec">
+        <thead><tr><th>项目</th><th>最低（能用）</th><th>推荐（流畅）</th></tr></thead>
+        <tbody>
+          <tr><td>系统</td><td>Windows 10 64 位</td><td>Windows 11 64 位</td></tr>
+          <tr><td>CPU</td><td>4 核 · i3-8100 / Ryzen 3 2200G</td><td>6 核以上 · i5-10400 / Ryzen 5 3600</td></tr>
+          <tr><td>内存</td><td>8 GB</td><td>16 GB</td></tr>
+          <tr><td>显卡</td><td>无独显也能用（CPU 模式）</td><td>NVIDIA GTX 1060 6GB 以上（CUDA）</td></tr>
+          <tr><td>硬盘</td><td>约 2.5 GB 可用</td><td>SSD，留 4 GB 以上</td></tr>
+          <tr><td>网络</td><td>能上网（翻译走网络）</td><td>10 Mbps 以上</td></tr>
+        </tbody>
+      </table>
+      <aside class="spec-side">
+        <h3>AMD 显卡能用吗？</h3>
+        <p>能用。AMD 的 RX 系列和核显、Intel 核显都会自动识别成 <b>CPU 模式</b>，字幕、翻译、声线克隆全部可用，只是识别速度比 N 卡慢一些。</p>
+        <h3>什么配置不建议装？</h3>
+        <p>双核老 CPU、4GB 内存、机械硬盘的机器，字幕可能延迟 2–4 秒，体验会打折。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="faq" class="sec">
+    <div class="sec-head">
+      <h2>常见问题</h2>
+      <p>装之前先看这几条，能省不少时间。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>真的永久免费？会不会以后收费？</summary>
+        <p>真的。没有账号系统、没有服务器计费，安装包里就是完整功能。作者靠自愿打赏维护，不打赏也照用。</p>
+      </details>
+      <details>
+        <summary>队友听不到我的译文？</summary>
+        <p>九成是游戏里的麦克风没选 <b>CABLE Output</b>。装完在游戏语音设置里选一次就行，软件不会替你改游戏设置。</p>
+      </details>
+      <details>
+        <summary>会不会封号？</summary>
+        <p>软件只读系统声音、只往虚拟麦克风写音频，不读游戏内存、不改游戏文件、不注入进程。</p>
+      </details>
+      <details>
+        <summary>需要一直联网吗？</summary>
+        <p>识别和声线克隆都在本机，翻译要联网。断网时字幕会停，恢复网络自动继续。</p>
+      </details>
+      <details>
+        <summary>字幕出不来，提示「翻译连不上」？</summary>
+        <p>翻译只走公开接口（必应、谷歌、MyMemory），不经过作者服务器，所以这条提示和你的网络有关：① 开了代理 / VPN / 加速器把翻译域名拦了，先关掉再试；② 公司网、校园网、酒店网限制访问境外接口，换手机热点；③ DNS 有问题，改成 223.5.5.5。网络恢复后字幕会自动回来，不用重装。</p>
+      </details>
+      <details>
+        <summary>AMD 显卡能开显卡加速吗？</summary>
+        <p>默认不开：AMD 独显只有 RX 6000/7000 能走 ROCm，还得额外装 2 GB 以上运行时、自己编 CTranslate2，核显和老卡完全不支持。所以软件对 AMD 统一用 CPU 识别，功能一个不少，只是比 N 卡慢一点。</p>
+      </details>
+      <details>
+        <summary>怎么卸载？</summary>
+        <p>设置 → 应用 → PIKA语音 → 卸载。虚拟声卡 VB-Cable 可以在它的安装目录里单独卸载。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec donate">
+    <div class="donate-card">
+      <div>
+        <h2>觉得好用，请作者喝杯奶茶</h2>
+        <p>软件永久免费，不打赏也不会少任何功能。微信扫一扫，金额随意。</p>
+        <ul class="donate-list">
+          <li>没有广告、没有弹窗催付</li>
+          <li>打赏只用于维护翻译线路和模型</li>
+          <li>有问题加微信 <b>ebodelin</b></li>
+        </ul>
+      </div>
+      <figure>
+        <img src="assets/donate-qr.png" alt="微信赞赏码">
+        <figcaption>微信扫一扫</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec final-cta">
+    <h2>现在就装上，下一局就能用</h2>
+    <p id="dl-meta-2">永久免费 · Windows 10/11 · 一键安装</p>
+    <a class="btn-main big" id="dl-btn-2" href="#">
+      <span class="btn-ico">↓</span>
+      <span class="btn-txt"><b>免费下载 PIKA语音</b><small>安装包包含全部模型与音色</small></span>
+    </a>
+    <p class="checksum">SHA-256：<code id="dl-sha">读取中…</code></p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.png" alt="">
+      <div><b>PIKA语音</b><span>作者 PIKA · 微信 ebodelin · <em id="foot-ver">v2.3.2</em></span></div>
+    </div>
+    <p>字幕、翻译、声线默认都在本机处理，不上传你的声音内容。<br>本页是唯一下载入口，请勿从其他站点下载。</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
